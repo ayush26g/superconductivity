@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superconductivity and Meissner Effect - Virtual Labs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="top-navbar">
+    <button id="menu-btn" class="menu-btn" aria-label="Toggle Sidebar">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="vlabs-logo">
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="38" height="38" rx="8" stroke="#1f70a8" stroke-width="4" fill="#fff"/>
+        <path d="M18 16H32V25L39 38C40.5 40.5 38.7 43 35.8 43H14.2C11.3 43 9.5 40.5 11 38L18 25V16Z" fill="#7ab800"/>
+        <circle cx="25" cy="34" r="5" fill="#fff"/>
+        <circle cx="25" cy="34" r="2.2" fill="#7ab800"/>
+      </svg>
+      <div class="logo-wordmark">
+        <div class="logo-title"><span class="blue">Virtual</span> <span class="green">Labs</span></div>
+        <div class="logo-subtitle">An MoE Govt of India Initiative</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Orange Accent Bar -->
+  <div class="orange-bar"></div>
+
+  <!-- Breadcrumb Bar -->
+  <div class="breadcrumb-bar">
+    <a href="#" onclick="showTab('aim'); return false;">Physical Sciences</a>
+    <span class="chevron">&gt;</span>
+    <a href="#" onclick="showTab('aim'); return false;">Solid State Physics</a>
+    <span class="chevron">&gt;</span>
+    <a href="#" onclick="showTab('aim'); return false;">Experiments</a>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="page-body">
+    <!-- Clean Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu">
+        <li><a href="#aim" class="menu-link active" data-tab="aim">Aim</a></li>
+        <li><a href="#theory" class="menu-link" data-tab="theory">Theory</a></li>
+        <li><a href="#pretest" class="menu-link" data-tab="pretest">Pretest</a></li>
+        <li><a href="#procedure" class="menu-link" data-tab="procedure">Procedure</a></li>
+        <li><a href="#simulation" class="menu-link" data-tab="simulation">Simulation</a></li>
+        <li><a href="#posttest" class="menu-link" data-tab="posttest">Posttest</a></li>
+        <li><a href="#references" class="menu-link" data-tab="references">References</a></li>
+        <li><a href="#feedback" class="menu-link" data-tab="feedback">Feedback</a></li>
+      </ul>
+    </aside>
+
+    <!-- Right Content Panel -->
+    <main class="main-panel">
+      <h1 class="experiment-heading">Superconductivity and Meissner Effect</h1>
+      <div class="heading-divider"></div>
+
+      <!-- 1. AIM (Clean Front Page View) -->
+      <section id="aim" class="content-section active">
+        <p class="aim-text">
+          To Study Superconductivity, Determine Critical Temperature (T<sub>c</sub>), and Observe the Meissner Effect
+        </p>
+      </section>
+
+      <!-- 2. THEORY -->
+      <section id="theory" class="content-section">
+        <h3>1. Introduction to Superconductivity</h3>
+        <p>
+          Superconductivity is a quantum mechanical phenomenon observed in certain materials when cooled below a characteristic <strong>Critical Temperature (T<sub>c</sub>)</strong>. Below T<sub>c</sub>, the material exhibits two fundamental properties:
+        </p>
+        <ul>
+          <li><strong>Zero Electrical Resistance (R = 0 &Omega;):</strong> Direct current flows without any energy dissipation or voltage drop.</li>
+          <li><strong>Meissner Effect (Perfect Diamagnetism):</strong> Complete expulsion of magnetic flux lines from the interior of the superconductor when cooled below T<sub>c</sub> in a weak external magnetic field (B &lt; B<sub>c</sub>).</li>
+        </ul>
+
+        <h3>2. Governing Equations</h3>
+        <p>
+          Inside a superconductor below T<sub>c</sub>, surface screening currents create an opposing magnetization <strong>M = &minus;H</strong>, making the net internal magnetic flux density zero:
+        </p>
+        <div class="clean-equation">
+          B = &mu;<sub>0</sub>(H + M) = 0 &nbsp;&rArr;&nbsp; &chi; = M / H = &minus;1
+        </div>
+        <p>
+          For the high-temperature cuprate superconductor <strong>YBCO (YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7&minus;&delta;</sub>)</strong> used in this virtual setup, the critical temperature is <strong>T<sub>c</sub> = 92 K</strong>, which is achievable using Liquid Nitrogen (77 K).
+        </p>
+      </section>
+
+      <!-- 3. PRETEST -->
+      <section id="pretest" class="content-section">
+        <h3>Pretest</h3>
+        <div class="question-block">
+          <p><strong>1. Below the critical temperature (T<sub>c</sub>), the DC electrical resistance of a superconductor becomes:</strong></p>
+          <label><input type="radio" name="pre1" value="0" /> Very high</label>
+          <label><input type="radio" name="pre1" value="1" /> Zero</label>
+          <label><input type="radio" name="pre1" value="0" /> Equal to room temperature resistance</label>
+        </div>
+
+        <div class="question-block">
+          <p><strong>2. What is the magnetic susceptibility (&chi;) of an ideal superconductor in the Meissner state?</strong></p>
+          <label><input type="radio" name="pre2" value="1" /> &minus;1</label>
+          <label><input type="radio" name="pre2" value="0" /> +1</label>
+          <label><input type="radio" name="pre2" value="0" /> 0</label>
+        </div>
+
+        <button class="vlabs-btn" onclick="gradeQuiz('pre')">Submit</button>
+        <p id="pre-score" class="score-text"></p>
+      </section>
+
+      <!-- 4. PROCEDURE -->
+      <section id="procedure" class="content-section">
+        <h3>Procedure</h3>
+        <ol class="step-list">
+          <li>Select the <strong>Simulation</strong> tab from the left navigation menu.</li>
+          <li><strong>Connect the Four-Probe Circuit:</strong> Click the glowing terminals on the canvas one by one (or click <em>Connect Wires</em>) to attach the DC Constant Current Source (I+, I&minus;) and Micro-Voltmeter (V+, V&minus;) to the YBCO sample.</li>
+          <li><strong>Switch ON Power and Magnetic Field:</strong> Enable the <em>DC Current Source (10 mA)</em> and the <em>External Magnetic Field</em> checkboxes.</li>
+          <li><strong>Cool the Sample:</strong> Gradually decrease the cryostat temperature from <strong>300 K</strong> down to <strong>40 K</strong> using the temperature slider or the <em>Decrease Temp</em> button.</li>
+          <li><strong>Observe the Transition at T<sub>c</sub> = 92 K:</strong>
+            <ul>
+              <li>Notice the Resistance vs. Temperature (R&ndash;T) graph drop sharply to <strong>0 &Omega;</strong> at 92 K.</li>
+              <li>Observe the magnetic field lines bending symmetrically around the YBCO pellet (Meissner flux expulsion) and the sample levitating.</li>
+            </ul>
+          </li>
+          <li><strong>Heat the Sample:</strong> Increase the temperature back above 92 K to verify that normal metallic resistance and magnetic flux penetration return.</li>
+        </ol>
+      </section>
+
+      <!-- 5. SIMULATION -->
+      <section id="simulation" class="content-section">
+        <!-- Dynamic Step-by-Step Guide Box -->
+        <div class="guide-panel" id="guide-panel">
+          <div class="guide-header">
+            <span class="guide-badge" id="guide-step-badge">STEP 1 OF 5</span>
+            <strong id="guide-title">Connect the Four-Probe Circuit Wires</strong>
+          </div>
+          <p class="guide-action" id="guide-action">
+            Click the pulsing orange terminal on the DC Source to connect wire 1 of 4 (or click "Connect Wires" to connect all at once).
+          </p>
+          <ul class="guide-checklist">
+            <li id="chk-step-1" class="active-step">1. Connect 4 circuit wires (I+, I&minus;, V+, V&minus;)</li>
+            <li id="chk-step-2">2. Switch ON the DC Current Source (10 mA)</li>
+            <li id="chk-step-3">3. Switch ON the External Magnetic Field</li>
+            <li id="chk-step-4">4. Cool the sample below T<sub>c</sub> = 92 K to observe Zero Resistance &amp; Meissner Effect</li>
+            <li id="chk-step-5">5. Heat the sample back above 92 K to verify reversible transition</li>
+          </ul>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left: 2D Apparatus Canvas -->
+          <div class="sim-box">
+            <div class="box-title">2D Cryostat &amp; Magnetic Field Apparatus</div>
+            <canvas id="apparatusCanvas" width="520" height="360"></canvas>
+            <div class="legend-row">
+              <span><i class="swatch normal"></i> Normal State (T &gt; 92 K)</span>
+              <span><i class="swatch super"></i> Superconducting (T &le; 92 K)</span>
+              <span><i class="swatch field"></i> Magnetic Field Lines (B)</span>
+            </div>
+          </div>
+
+          <!-- Right: Controls & Live R-T Graph -->
+          <div class="sim-box">
+            <div class="box-title">Controls &amp; Resistance vs. Temperature Graph</div>
+
+            <div class="btn-row">
+              <button id="btn-connect" class="vlabs-btn">Connect Wires</button>
+              <button id="btn-reset" class="vlabs-btn outline">Reset</button>
+            </div>
+
+            <div class="switch-row">
+              <label><input type="checkbox" id="chk-power" disabled /> DC Current Source (10 mA)</label>
+              <label><input type="checkbox" id="chk-field" disabled /> External Magnetic Field</label>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-header">
+                <span>Temperature (T): <strong id="lbl-temp">300 K</strong></span>
+                <span>T<sub>c</sub> = 92 K</span>
+              </div>
+              <input type="range" id="rng-temp" min="40" max="300" value="300" disabled />
+              <div class="btn-row">
+                <button id="btn-cool" class="vlabs-btn" disabled>&minus; Decrease Temp</button>
+                <button id="btn-heat" class="vlabs-btn outline" disabled>+ Increase Temp</button>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div>Voltage: <strong id="lbl-volt">-- mV</strong></div>
+              <div>Resistance: <strong id="lbl-res">-- &Omega;</strong></div>
+              <div>Phase: <strong id="lbl-phase">Disconnected</strong></div>
+            </div>
+
+            <canvas id="graphCanvas" width="380" height="190"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POSTTEST -->
+      <section id="posttest" class="content-section">
+        <h3>Posttest</h3>
+        <div class="question-block">
+          <p><strong>1. Why do magnetic field lines bend around the YBCO sample when cooled below 92 K?</strong></p>
+          <label><input type="radio" name="post1" value="1" /> Persistent surface currents generate an opposing field that cancels interior magnetic flux.</label>
+          <label><input type="radio" name="post1" value="0" /> The electromagnet automatically turns off below 92 K.</label>
+        </div>
+
+        <div class="question-block">
+          <p><strong>2. What happens when the superconducting sample is warmed back above T<sub>c</sub>?</strong></p>
+          <label><input type="radio" name="post2" value="0" /> It stays permanently levitated.</label>
+          <label><input type="radio" name="post2" value="1" /> Normal electrical resistance returns and magnetic field lines penetrate the sample again.</label>
+        </div>
+
+        <button class="vlabs-btn" onclick="gradeQuiz('post')">Submit</button>
+        <p id="post-score" class="score-text"></p>
+      </section>
+
+      <!-- 7. REFERENCES -->
+      <section id="references" class="content-section">
+        <h3>References</h3>
+        <ul class="ref-list">
+          <li>Kittel, C. (2004). <em>Introduction to Solid State Physics</em> (8th ed.). John Wiley &amp; Sons.</li>
+          <li>Tinkham, M. (2004). <em>Introduction to Superconductivity</em> (2nd ed.). Dover Publications.</li>
+          <li>Meissner, W., &amp; Ochsenfeld, R. (1933). Ein neuer Effekt bei Eintritt der Supraleitfähigkeit. <em>Naturwissenschaften</em>, 21(44), 787&ndash;788.</li>
+        </ul>
+      </section>
+
+      <!-- 8. FEEDBACK -->
+      <section id="feedback" class="content-section">
+        <h3>Feedback</h3>
+        <form class="feedback-form" onsubmit="event.preventDefault(); document.getElementById('fb-status').textContent = 'Feedback submitted successfully. Thank you!';">
+          <label>Student Name
+            <input type="text" required placeholder="Enter your name" />
+          </label>
+          <label>Roll Number / Institution
+            <input type="text" required placeholder="Enter roll number or college" />
+          </label>
+          <label>Comments
+            <textarea rows="4" required placeholder="Write your feedback about the simulation..."></textarea>
+          </label>
+          <button type="submit" class="vlabs-btn">Submit Feedback</button>
+          <p id="fb-status" class="score-text"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
